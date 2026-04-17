@@ -17,6 +17,11 @@ Verify that when the login is submitted with **incorrect** credentials, the erro
 1. The Spring Boot app must be running (`./mvnw spring-boot:run`).
 2. Manually browse to `http://localhost:8080/login?error` once to see the current (incorrect) layout.
 3. Open `opencode` in a fresh terminal inside the repo root.
+4. In a **third terminal**, launch the live token dashboard so you can watch token accumulation (especially important for this task — CLI often spends ~3× more tokens than MCP due to iterative debugging):
+   ```
+   python scripts/token-dashboard.py --baseline
+   ```
+   Restart with `Ctrl+C` + re-run to reset the baseline between paradigms.
 
 ## Step A — CLI paradigm
 
@@ -41,6 +46,8 @@ Verify that when the login is submitted with **incorrect** credentials, the erro
 4. Record metrics in the table below.
 
 ## Step C — Compare
+
+Fill this table from your own session. Read numbers from `scripts/token-dashboard.py` (live dashboard) or the OpenCode TUI status bar at the bottom of the TUI:
 
 | Metric             | CLI paradigm | MCP paradigm |
 |--------------------|--------------|--------------|

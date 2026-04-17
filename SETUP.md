@@ -159,6 +159,20 @@ If any line says `[FAIL]`, fix that step and re-run. See [docs/troubleshooting.m
 
 ---
 
+## Optional — live token dashboard
+
+During the hands-on lab you can watch token usage / cost / latency update in real time via a small Python script bundled with the repo:
+
+```
+python scripts/token-dashboard.py --baseline
+```
+
+Requirements: Python 3.8+ (stdlib only, no extra installs). The dashboard reads OpenCode's local SQLite store and filters to the current project automatically. `--baseline` snapshots the current totals at launch so each round shows a clean delta from zero.
+
+If you don't have Python, fall back to reading token counts from the OpenCode TUI status bar at the bottom of the TUI after each turn — same information, just less visually prominent.
+
+---
+
 ## Workshop day checklist
 
 - [ ] Laptop charged above 80%

@@ -15,4 +15,4 @@ Summarize the **last completed task** in this session:
 
 Format the answer as a single compact table. Do not attempt to modify files or run commands; this is a read-only summary.
 
-If the token numbers are not available from the session context, state that explicitly and refer the user to the external dashboard (`ocsight` or TUI status bar).
+If the token numbers are not available from the session context, state that explicitly and refer the user to the bundled live dashboard (`python scripts/token-dashboard.py`) or the OpenCode TUI status bar.

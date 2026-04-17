@@ -23,7 +23,7 @@ Open `http://localhost:8080`. Default credentials: `admin` / `password123`.
 
 - CLI-paradigm browser tests go in `playwright/tests/<feature>.spec.ts`.
 - MCP-paradigm runs never create test files — they interact with the live browser directly.
-- Always capture token usage, latency, and cost before and after each run (measurement is part of the workshop).
+- Always capture token usage, latency, and cost before and after each run (measurement is part of the workshop). The bundled `scripts/token-dashboard.py` is the live dashboard — run it in a dedicated terminal (`python scripts/token-dashboard.py --baseline` for per-round deltas).
 
 ## Known issues — DO NOT FIX WITHOUT PERMISSION
 
@@ -35,6 +35,12 @@ These are intentional bugs used as workshop exercises. Detect, don't fix.
 ## Paradigm selection
 
 Commands available (`/test-cli`, `/test-mcp`, `/measure`, `/reset`) map to the two paradigms. Default MCP server state is `enabled: false` in `opencode.json` — toggle to `true` when switching to MCP rounds.
+
+## Observability
+
+- Live token / cost / latency dashboard: `python scripts/token-dashboard.py` (reads OpenCode's SQLite store directly, refreshes every 2 s, filters to the current project).
+- Snapshot alternative: `opencode stats --project "" --days 1`.
+- Third-party `ocsight` / `oh-my-opencode-dashboard` are not compatible with OpenCode 1.4.x SQLite layout — do not recommend them to participants.
 
 ## Style
 

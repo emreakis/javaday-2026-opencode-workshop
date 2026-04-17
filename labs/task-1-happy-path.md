@@ -19,6 +19,11 @@ Verify that signing in with `admin` / `password123` redirects to `/dashboard` an
    ```
 2. Open `http://localhost:8080` in a browser once to confirm the login page loads. Leave the app running in a separate terminal for the whole lab.
 3. Open `opencode` in a fresh terminal inside the repo root.
+4. In a **third terminal**, launch the live token dashboard so you can watch tokens / cost / latency update per round:
+   ```
+   python scripts/token-dashboard.py --baseline
+   ```
+   `--baseline` zeroes out the counters at launch so each round shows a clean delta. Restart the dashboard (`Ctrl+C`, re-run) between paradigms to reset the baseline.
 
 ## Step A — CLI paradigm
 
@@ -47,7 +52,7 @@ Verify that signing in with `admin` / `password123` redirects to `/dashboard` an
 
 ## Step C — Compare
 
-Fill this table from your own session (token counts visible in the OpenCode TUI status bar or on your dashboard):
+Fill this table from your own session. Read numbers from `scripts/token-dashboard.py` (live dashboard) or the OpenCode TUI status bar at the bottom of the TUI:
 
 | Metric             | CLI paradigm | MCP paradigm |
 |--------------------|--------------|--------------|
