@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: javaday-2026-opencode-workshop
+  thymeleaf:
+    cache: false
+
+logging:
+  level:
+    org.springframework.security: INFO
