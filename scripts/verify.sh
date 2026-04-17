@@ -86,7 +86,9 @@ fi
 case "$(uname -s)" in
     Linux*)                 CHROME_DIR="$HOME/.cache/ms-playwright" ;;
     Darwin*)                CHROME_DIR="$HOME/Library/Caches/ms-playwright" ;;
-    MINGW*|MSYS*|CYGWIN*)   CHROME_DIR="${LOCALAPPDATA:-$HOME/AppData/Local}/ms-playwright" ;;
+    # Git Bash / MSYS / Cygwin: use $HOME (forward-slash path) rather than
+    # $LOCALAPPDATA (backslash path breaks bash glob matching below).
+    MINGW*|MSYS*|CYGWIN*)   CHROME_DIR="$HOME/AppData/Local/ms-playwright" ;;
     *)                      CHROME_DIR="$HOME/.cache/ms-playwright" ;;
 esac
 
