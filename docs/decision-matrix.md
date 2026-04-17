@@ -49,15 +49,24 @@ Use this one-pager to decide, in under 30 seconds, whether to point your AI codi
 
 ---
 
-## Cost intuition (observed in workshop dry runs)
+## Cost intuition (measured)
+
+Dry-run numbers captured on workshop day against `openai/gpt-5.4` (reasoning variant `high`), 2026-04-18, same Spring Boot login app as in this repo.
 
 | | Round 1 — Happy path | Round 2 — Error + visual |
 |---|---|---|
-| CLI cost | ~$0.02 · 18 s | ~$0.12 · 75 s (3 iterations) |
-| MCP cost | ~$0.05 · 12 s | ~$0.07 · 30 s (one pass) |
-| Winner | **CLI** (2.5× cheaper) | **MCP** (1.7× cheaper, 2.5× faster) |
+| CLI cost | $0.117 · 14.2 s last turn · 6 msgs | $0.160 · 1 m 42 s · 5 tool calls |
+| MCP cost | $0.084 · 6.7 s last turn · 8 msgs | $0.129 · 5.7 s last turn · 7 msgs |
+| Winner  | **MCP** (1.4× cheaper, 2.1× faster) | **MCP** (1.2× cheaper, 18× faster) |
 
-Your own numbers will differ. The shape of the curve is what matters: **CLI is a line, MCP is a step function**.
+On both rounds, MCP was cheaper AND faster. This contradicts the earlier-era rule-of-thumb ("CLI wins happy path because it skips MCP overhead"). With modern reasoning models, the overhead that matters most is **reasoning tokens**, not tool-catalog tokens. MCP short-circuits the reasoning required to plan a test file, making it cheaper even on trivial tasks.
+
+Your numbers will differ with:
+- Different model (`gpt-5.4-mini`, `claude-sonnet-4`, `gpt-4o`) — cheaper models shift the balance back toward CLI on simple tasks.
+- Different reasoning effort (`minimal` / `low` / `medium` / `high`) — lower effort narrows the MCP lead.
+- Different task complexity — pure DOM inspection favors MCP strongly; pure file surgery favors CLI.
+
+The shape of the curve is what matters: **CLI is a line, MCP is a step function**. Absolute winner shifts with model + effort + task.
 
 ---
 
@@ -72,4 +81,8 @@ Your own numbers will differ. The shape of the curve is what matters: **CLI is a
 
 ## TL;DR
 
-> **CLI by default. Switch to MCP the moment your agent starts guessing about the DOM. Hybrid when discovery and verification live in the same workflow.**
+> **MCP first for most tasks with modern reasoning models** — it's faster and often cheaper because reasoning tokens dominate tool-catalog overhead.
+>
+> **CLI when you need the artifact** — a reproducible test file that lives in your repo, runs in CI, and survives the model era.
+>
+> **Hybrid when discovery and verification live in the same workflow** — MCP to explore, CLI to capture the finding as a durable test.
