@@ -1,0 +1,15 @@
+{
+  "name": "javaday-2026-opencode-workshop-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright test harness for the JavaDay 2026 OpenCode workshop",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.10.0"
+  }
+}
