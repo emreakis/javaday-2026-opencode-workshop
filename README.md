@@ -27,7 +27,7 @@ A hands-on workshop comparing two paradigms for AI coding agents — Playwright 
 ## Quickstart
 
 ```bash
-git clone https://github.com/backendguru/javaday-2026-opencode-workshop.git
+git clone https://github.com/emreakis/javaday-2026-opencode-workshop.git
 cd javaday-2026-opencode-workshop
 
 ./mvnw spring-boot:run          # Linux / macOS
@@ -62,7 +62,7 @@ Details in [`AGENTS.md`](./AGENTS.md).
 
 ## Post-workshop
 
-- Feedback / questions: [GitHub Issues](https://github.com/backendguru/javaday-2026-opencode-workshop/issues) or `emre@backendguru.com`
+- Feedback / questions: [GitHub Issues](https://github.com/emreakis/javaday-2026-opencode-workshop/issues) or `emre@backendguru.com`
 - Deeper dive: 6-week course at [backendguru.com](https://backendguru.com)
 
 ## License

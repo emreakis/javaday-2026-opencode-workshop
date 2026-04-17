@@ -136,6 +136,6 @@ Note: `ocsight` (third-party OSS dashboard) expects the pre-SQLite file-based se
 
 ## Still stuck?
 
-- Open a [GitHub issue](https://github.com/backendguru/javaday-2026-opencode-workshop/issues).
+- Open a [GitHub issue](https://github.com/emreakis/javaday-2026-opencode-workshop/issues).
 - Mail `emre@backendguru.com`.
 - During the workshop, raise your hand — a mentor is circulating.

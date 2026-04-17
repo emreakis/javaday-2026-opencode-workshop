@@ -79,7 +79,15 @@ You need a valid OpenAI API key with access to `gpt-5.4`.
 - $2–3 of credit is sufficient for the workshop.
 - New accounts typically receive $5 free credit.
 
-Set it in your environment:
+Set it in your environment, OR (recommended) store it inside OpenCode via `opencode auth login` so the key never touches your shell history or env:
+
+```
+opencode auth login
+# select: openai → Manually enter API Key → paste sk-...
+opencode auth list      # confirm an "openai api" entry appears
+```
+
+If you prefer the env var route:
 
 ```
 # Linux / macOS
@@ -92,12 +100,16 @@ $env:OPENAI_API_KEY = "sk-..."
 [System.Environment]::SetEnvironmentVariable("OPENAI_API_KEY", "sk-...", "User")
 ```
 
+## Reasoning effort (optional but recommended)
+
+OpenAI's `gpt-5.4` ships with several reasoning-effort variants: `minimal`, `low`, `medium`, `high` (default), `xhigh`. For consistent workshop numbers, pick **`medium`** once inside OpenCode via the `/model` picker (or press the model-picker hotkey shown in the TUI footer). This setting is session-scoped, so re-pick after every `opencode` restart.
+
 ---
 
 ## Step 4 — Clone the repo (3 min)
 
 ```
-git clone https://github.com/backendguru/javaday-2026-opencode-workshop.git
+git clone https://github.com/emreakis/javaday-2026-opencode-workshop.git
 cd javaday-2026-opencode-workshop
 git checkout v1.0-workshop
 ```
@@ -195,7 +207,7 @@ Quick fixes:
 
 Still stuck?
 
-- [GitHub Issues](https://github.com/backendguru/javaday-2026-opencode-workshop/issues)
+- [GitHub Issues](https://github.com/emreakis/javaday-2026-opencode-workshop/issues)
 - `emre@backendguru.com`
 
 ---
