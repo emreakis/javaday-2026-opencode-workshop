@@ -21,7 +21,7 @@ A hands-on workshop comparing two paradigms for AI coding agents — Playwright 
 ├── .opencode/commands/   # /test-cli /test-mcp /measure /reset
 ├── AGENTS.md             # Pre-configured project context for OpenCode
 ├── opencode.json         # Provider (openai/gpt-5.4) + MCP config
-└── scripts/              # verify.sh / verify.ps1 — pre-workshop readiness check
+└── scripts/              # verify.sh / verify.ps1 readiness + token-dashboard.py
 ```
 
 ## Quickstart

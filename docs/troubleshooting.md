@@ -108,8 +108,25 @@ The test likely checked the wrong thing (e.g. "error element exists" instead of 
 
 ### Token dashboard shows no activity
 
-- If using `ocsight`, confirm it's reading the right session directory (`~/.local/share/opencode/session/` on Linux, equivalent on other OS).
-- Fallback: read input/output token counts from the OpenCode TUI status bar directly after each turn.
+The workshop uses `scripts/token-dashboard.py` — a small Python script that reads OpenCode's SQLite store (`~/.local/share/opencode/opencode.db`) directly and refreshes every 2 seconds.
+
+Run it in a dedicated terminal while demoing:
+```
+python scripts/token-dashboard.py                  # filter to current project
+python scripts/token-dashboard.py --baseline       # zero out; show per-round delta
+python scripts/token-dashboard.py --project ''     # all projects, all time
+```
+
+If the dashboard shows `(no assistant messages yet for this project)`:
+- You haven't run anything in OpenCode from this directory yet — the filter matches `path.cwd` substring against the working directory. Run a turn and refresh.
+- Or pass `--project ''` to disable the project filter.
+
+If the dashboard exits immediately with `opencode.db not found`:
+- OpenCode has not been launched yet on this machine, so the SQLite store doesn't exist. Start `opencode` once, then re-run the dashboard.
+
+Alternative: read input/output token counts from the OpenCode TUI status bar directly after each turn, or run `opencode stats --project "" --days 1` for a snapshot without the live refresh.
+
+Note: `ocsight` (third-party OSS dashboard) expects the pre-SQLite file-based session layout and does not work with OpenCode ≥ 1.4.x. Use the bundled `token-dashboard.py` instead.
 
 ### "Test files missing" on `npx playwright test`
 
