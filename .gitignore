@@ -1,0 +1,73 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE — IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# IDE — Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+
+# IDE — VS Code
+.vscode/
+*.code-workspace
+
+# IDE — NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node / Playwright
+node_modules/
+playwright/node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs
+*.log
+logs/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+.env.backup
+
+# OpenCode session data (local to machine)
+.opencode/session/
+.opencode/logs/
+
+# Build artifacts
+*.jar
+*.war
+!**/.mvn/wrapper/*.jar
+
+# Temporary
+*.tmp
+*.swp
+*~
+
+# Workshop internal planning — speaker private, not for public repo
+workshop-plan/
