@@ -67,11 +67,13 @@ else
     report 'OpenCode' 0 'opencode not found on PATH — run `npm i -g opencode-ai@latest`'
 fi
 
-# 5. OPENAI_API_KEY env var
+# 5. OpenAI credential — env var OR opencode auth.json (either works at runtime)
 if [[ -n "${OPENAI_API_KEY:-}" ]]; then
-    report 'OPENAI_API_KEY' 1 'set'
+    report 'OpenAI credential' 1 'OPENAI_API_KEY set'
+elif command -v opencode >/dev/null 2>&1 && opencode auth list 2>/dev/null | grep -qiE 'openai'; then
+    report 'OpenAI credential' 1 'stored via opencode auth login'
 else
-    report 'OPENAI_API_KEY' 0 'env var empty or missing'
+    report 'OpenAI credential' 0 'set OPENAI_API_KEY or run `opencode auth login`'
 fi
 
 # 6. Playwright installed (package + chromium browser)

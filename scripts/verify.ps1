@@ -84,11 +84,22 @@ try {
     Write-CheckResult 'OpenCode' $false 'opencode not found — run `npm i -g opencode-ai@latest`'
 }
 
-# 5. OPENAI_API_KEY env var
-if ([string]::IsNullOrWhiteSpace($env:OPENAI_API_KEY)) {
-    Write-CheckResult 'OPENAI_API_KEY' $false 'env var empty or missing'
+# 5. OpenAI credential — env var OR opencode auth.json (either works at runtime)
+$oaiEnv = -not [string]::IsNullOrWhiteSpace($env:OPENAI_API_KEY)
+$oaiAuth = $false
+try {
+    $authList = (& opencode auth list 2>$null | Out-String)
+    if ($LASTEXITCODE -eq 0 -and $authList -match '(?i)openai') {
+        $oaiAuth = $true
+    }
+} catch { }
+
+if ($oaiEnv) {
+    Write-CheckResult 'OpenAI credential' $true 'OPENAI_API_KEY set'
+} elseif ($oaiAuth) {
+    Write-CheckResult 'OpenAI credential' $true 'stored via opencode auth login'
 } else {
-    Write-CheckResult 'OPENAI_API_KEY' $true 'set'
+    Write-CheckResult 'OpenAI credential' $false 'set OPENAI_API_KEY or run `opencode auth login`'
 }
 
 # 6. Playwright installed (package + chromium browser)
