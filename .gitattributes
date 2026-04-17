@@ -1,0 +1,21 @@
+# Normalize all text files to LF in the repo; renormalize on checkout per OS.
+* text=auto eol=lf
+
+# Shell scripts MUST stay LF even on Windows checkout — bash shebangs break with CRLF.
+mvnw          text eol=lf
+*.sh          text eol=lf
+
+# Windows-only artifacts keep CRLF.
+mvnw.cmd      text eol=crlf
+*.bat         text eol=crlf
+*.cmd         text eol=crlf
+*.ps1         text eol=crlf
+
+# Binary / non-text — do not touch.
+*.jar         binary
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.ico         binary
+*.cast        binary
