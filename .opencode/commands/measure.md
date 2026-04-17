@@ -1,21 +1,18 @@
 ---
-description: Summarize the last task's tokens and cost
+description: Summarize last task's token usage, latency, and cost
 agent: plan
 ---
 
-Return this table for the last completed task in the current session:
+Summarize the **last completed task** in this session:
 
-| Metric | Value |
-|---|---|
-| Input tokens | … |
-| Output tokens | … |
-| Reasoning tokens | … |
-| Total tokens | … |
-| Latency (s) | … |
-| Cost (USD) | … |
-| Paradigm | CLI or MCP |
-| Outcome | PASS or FAIL |
+1. **Input tokens** used (sum across all model calls in the task)
+2. **Output tokens** generated
+3. **Total tokens** (input + output)
+4. **Wall-clock latency** from task start to final reply
+5. **Estimated cost in USD** assuming OpenAI `gpt-5.4` pricing (input / output rates from the current OpenAI pricing page)
+6. **Paradigm used** — CLI or MCP
+7. **Outcome** — PASS / FAIL / INCONCLUSIVE
 
-If a value is unavailable from session context, write `—` in that cell and add one line after the table: `Run \`python scripts/token-dashboard.py\` for precise figures.`
+Format the answer as a single compact table. Do not attempt to modify files or run commands; this is a read-only summary.
 
-Do not read or modify files. Do not run commands.
+If the token numbers are not available from the session context, state that explicitly and refer the user to the bundled live dashboard (`python scripts/token-dashboard.py`) or the OpenCode TUI status bar.

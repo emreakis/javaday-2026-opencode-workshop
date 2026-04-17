@@ -1,24 +1,26 @@
 ---
-description: Write and run one Playwright CLI test
+description: Test via Playwright CLI (writes a .spec.ts, runs it, reports)
 agent: build
 ---
 
-Task: $ARGUMENTS
+You are testing the Spring Boot app at `http://localhost:8080` using the **Playwright CLI** paradigm.
+
+## Task
+
+$ARGUMENTS
 
 ## Rules
 
-- Execute this task yourself. Do not dispatch to subagents — do not use the `task` tool.
-- Create the test at `playwright/tests/<kebab-feature>.spec.ts`.
-- Run it with `cd playwright && npx playwright test <file> --reporter=line`.
-- Execute the test exactly once. If it fails, report the failure; do not retry, do not modify the test and re-run.
-- Do not read files under `src/` unless the task explicitly requires it.
+1. Write a new Playwright test file under `playwright/tests/` using the naming convention `<feature>.spec.ts`.
+2. The test must exercise the task described above against `http://localhost:8080`.
+3. Execute the test with `cd playwright && npx playwright test <file> --reporter=line`.
+4. If the test fails, inspect the failure, fix the test (not the app — the app bugs are intentional), and re-run. Stop after at most 3 iterations.
+5. Never create a "fix" for the Spring Boot app itself. The bugs flagged in `AGENTS.md` must remain.
+6. Report the final result as:
+   - PASS / FAIL
+   - One-sentence summary of observed behavior
+   - The exact assertion that passed or failed
 
-## Output
+## Measurement
 
-Return exactly these three lines and nothing else:
-
-```
-VERDICT: PASS | FAIL
-OBSERVATION: <one sentence describing what the test showed>
-ASSERTION: <the assertion that determined the verdict>
-```
+After reporting, briefly note how many tool calls you made and which files you created or modified. Do not attempt to read the session token count yourself — that is captured externally.
