@@ -7,6 +7,7 @@ Task: $ARGUMENTS
 
 ## Rules
 
+- Execute this task yourself. Do not dispatch to subagents — do not use the `task` tool.
 - Create the test at `playwright/tests/<kebab-feature>.spec.ts`.
 - Run it with `cd playwright && npx playwright test <file> --reporter=line`.
 - Execute the test exactly once. If it fails, report the failure; do not retry, do not modify the test and re-run.

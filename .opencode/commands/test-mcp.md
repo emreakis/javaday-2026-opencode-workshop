@@ -7,6 +7,7 @@ Task: $ARGUMENTS
 
 ## Rules
 
+- Execute this task yourself. Do not dispatch to subagents — do not use the `task` tool.
 - Use Playwright MCP tools only. Do not create files. Do not read files under `src/`.
 - For position or visibility questions, determine the answer from `browser_snapshot` accessibility tree or element bounding boxes — never by inspecting source templates.
 - Single pass. Do not repeat an interaction to "confirm" once you have the snapshot.
