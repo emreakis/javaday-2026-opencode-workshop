@@ -72,3 +72,11 @@ logs/
 
 # Workshop internal planning — speaker private, not for public repo
 workshop-plan/
+
+# Slide source (editable pptx + build tooling) stays local; only the
+# shareable PDF is shipped in the public repo.
+slides/node_modules/
+slides/package.json
+slides/package-lock.json
+slides/build.mjs
+slides/*.pptx
